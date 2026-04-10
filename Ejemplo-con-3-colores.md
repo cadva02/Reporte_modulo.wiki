@@ -1,4 +1,4 @@
-# Example 1: Dibujo bidimensional usando G-code (Inkscape) + xArm Python SDK
+# Dibujo bidimensional usando G-code (Inkscape) + xArm Python SDK
 
 Este documento explica el flujo completo para **generar un archivo G-code** a partir del contorno de una imagen usando **Inkscape**, y luego **ejecutar ese G-code** en un plano X–Y con un robot (xArm) mediante **xArm-Python-SDK**.
 
