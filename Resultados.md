@@ -65,9 +65,3 @@ Video ejecución negro:
 ![completo](https://github.com/user-attachments/assets/1cdd9898-7cde-445f-a401-cd306e753418)
 
 ---
-
-### 5. Capturas sugeridas (para que quede “completo” el reporte)
-- Foto del montaje (papel, sujeción, pluma, robot)
-- Foto del resultado final completo (3 colores)
-- Foto detalle (para ver continuidad del trazo)
-- Video continuo (sin cortes) mostrando los 3 cambios de color
