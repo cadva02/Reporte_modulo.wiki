@@ -38,7 +38,7 @@ Muchos MRR (como ATRON o M-TRAN III) **no son productos comerciales**, por lo qu
 - **Prototipos DIY:** desde **$15,000 MXN** (variable) usando impresión 3D y actuadores tipo Dynamixel u otros servos.
 
 #### c) Estimación razonada (ejemplo: M-TRAN III)
-El **M-TRAN III ** fue desarrollado por **AIST** y **Tokyo Tech** en Japón y se considera tecnología de laboratorio.  
+El **M-TRAN III** fue desarrollado por **AIST** y **Tokyo Tech** en Japón y se considera tecnología de laboratorio.  
 Si existiera un producto con precisión similar, puede estimarse:
 
 - **Por módulo individual (estimado):** **$2,500 – $4,500 USD**  
