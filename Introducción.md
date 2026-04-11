@@ -8,18 +8,18 @@ Este documento resume **los alcances actuales**, **áreas de empleo** y, cuando 
 
 ## 1) Robots Reconfigurables (MRR)
 
-Los **MRR (Modular/Reconfigurable Robots)** son sistemas capaces de **cambiar su morfología** (forma/configuración) para adaptarse a distintas tareas o entornos. Se suelen clasificar en:
+Los **MRR (Modular/Reconfigurable Robots)** son sistemas capaces de **cambiar su morfología** para adaptarse a distintas tareas o entornos. Se suelen clasificar en:
 
-- **Intramódulo:** un solo robot cambia su forma (reconfiguración dentro de su propio cuerpo).
+- **Intramódulo:** un solo robot cambia su forma.
 - **Intermódulo:** varios módulos se conectan/desconectan para formar diferentes configuraciones (ej. cadenas, redes, estructuras 3D).
 
-### 1.1 Alcances actuales (estado del arte aplicado)
+### 1.1 Alcances actuales
 En la actualidad, sus principales alcances se observan más en **investigación y prototipos** que en uso industrial masivo:
 
 - **Adaptabilidad morfológica:** pueden cambiar entre configuraciones según el terreno o tarea.  
   Ejemplo conceptual: pasar de “rueda” para desplazamiento en piso a “gusano” para tuberías o espacios angostos.
 - **Versatilidad funcional:** con el mismo conjunto de módulos pueden realizar roles distintos (transporte, exploración, manipulación ligera) dependiendo de cómo se ensamblen.
-- **Tolerancia a fallos (limitada/experimental):** en teoría, si un módulo falla, el sistema puede reconfigurarse para seguir funcionando. En la práctica, esto aún depende mucho del diseño y del nivel de autonomía del sistema.
+- **Tolerancia a fallos:** en teoría, si un módulo falla, el sistema puede reconfigurarse para seguir funcionando. En la práctica, esto aún depende mucho del diseño y del nivel de autonomía del sistema.
 - **Reconfiguración estructural:** pueden formar **estructuras 3D** (puentes, torres, soportes) o cambiar rigidez/forma para tareas específicas.
 
 ### 1.2 ¿Dónde se emplean hoy?
@@ -31,19 +31,18 @@ En la actualidad, sus principales alcances se observan más en **investigación 
 ### 1.3 Precio / costo
 Muchos MRR (como ATRON o M-TRAN III) **no son productos comerciales**, por lo que **no existe un precio oficial**. Aun así, es común estimar costos por referencia:
 
-#### a) Kits de investigación (referencia)
+#### a) Kits de investigación
 - **Kits modulares de investigación (ej. HEBI Robotics):** aprox. **$5,000 – $15,000 USD** por un brazo de 3–4 módulos (dependiendo de módulos, sensores y accesorios).
 
-#### b) Proyectos académicos DIY (referencia)
-- **Prototipos DIY:** desde **$15,000 MXN** (muy variable) usando impresión 3D y actuadores tipo Dynamixel u otros servos.
+#### b) Proyectos académicos DIY
+- **Prototipos DIY:** desde **$15,000 MXN** (variable) usando impresión 3D y actuadores tipo Dynamixel u otros servos.
 
 #### c) Estimación razonada (ejemplo: M-TRAN III)
-El **M-TRAN III (Modular Transformer)** fue desarrollado por **AIST** y **Tokyo Tech** en Japón y se considera tecnología de laboratorio.  
+El **M-TRAN III ** fue desarrollado por **AIST** y **Tokyo Tech** en Japón y se considera tecnología de laboratorio.  
 Si existiera un producto con precisión similar, puede estimarse:
 
-- **Por módulo individual (estimado):** **$2,500 – $4,500 USD** (aprox. **$42,500 – $76,500 MXN**)  
-- **Sistema de 10 módulos (enjambre, estimado):** **$30,000 – $50,000 USD** (aprox. **$510,000 – $850,000 MXN**)
-
+- **Por módulo individual (estimado):** **$2,500 – $4,500 USD**  
+- **Sistema de 10 módulos (enjambre, estimado):** **$30,000 – $50,000 USD** 
 > Implicación práctica: por costo y dificultad de fabricación, es común validar primero en **simulación** (gemelo digital) con motores de física como **Gazebo** o **Webots**, antes de intentar construir un enjambre real.
 
 ---
@@ -53,8 +52,8 @@ Si existiera un producto con precisión similar, puede estimarse:
 Los **cobots** están diseñados para operar **cerca de humanos**, priorizando seguridad y facilidad de integración en líneas productivas. En manufactura y ensamble se usan por su flexibilidad, menor complejidad de instalación y estrategias de seguridad.
 
 ### 2.1 Alcances de los cobots en manufactura y ensamblaje
-- **Seguridad para colaboración:** pueden operar con límites de fuerza/potencia y estrategias de detección/mitigación de contacto (alineado con prácticas de **ISO/TS 15066**).
-- **Flexibilidad de despliegue:** más fáciles de reubicar entre estaciones (útil en producción de alto mix y cambios frecuentes).
+- **Seguridad para colaboración:** pueden operar con límites de fuerza/potencia y estrategias de detección/mitigación de contacto.
+- **Flexibilidad de despliegue:** más fáciles de reubicar entre estaciones.
 - **Facilidad de programación:** soporte para enseñanza por demostración y herramientas de programación más accesibles.
 - **Automatización de tareas repetitivas de ensamble:** atornillado, inserción, pick-and-place, empaque, carga/descarga de máquinas, inspección con visión.
 - **Integración con visión y sensores:** inspección de calidad, guiado por cámara, corrección de posición de piezas.
@@ -76,14 +75,14 @@ A continuación se listan ejemplos representativos, incluyendo **herramientas (E
 |---|---|---|---|---|
 | Brazo articulado (6 DOF) | Universal Robots **UR5e** | Grippers eléctricos, atornilladores, visión, ventosas | **PFL** / SSM (según celda) | **$35,000 – $45,000** |
 | Doble brazo (alta precisión) | ABB **YuMi (IRB 14000)** | Ventosas, pinzas de precisión, visión integrada | Ensamble fino + seguridad colaborativa | **$40,000 – $60,000** |
-| Carga pesada | Fanuc **CRX-25iA** | Paletizado, soldadura (según configuración), grippers robustos | **PFL** (con validación) | **$45,000 – $55,000** |
+| Carga pesada | Fanuc **CRX-25iA** | Paletizado, soldadura (según configuración), grippers robustos | **PFL** | **$45,000 – $55,000** |
 | Económico / educación | Elephant Robotics **myCobot** | Mini grippers, ventosas pequeñas, marcadores | Educativo / prototipado | **$600 – $1,500** |
 
 ### 3.1 Herramientas (EOAT) más comunes en manufactura y ensamble
 - **Grippers eléctricos:** agarre de piezas con control de fuerza y repetibilidad.
-- **Grippers de vacío (ventosas):** ideal para empaques, superficies planas, pick-and-place.
+- **Grippers de vacío :** ideal para empaques, superficies planas, pick-and-place.
 - **Atornilladores eléctricos:** ensamble de componentes, control de torque.
-- **Sistemas de visión (cámaras):** inspección de calidad, detección de pieza, corrección de pose.
+- **Sistemas de visión :** inspección de calidad, detección de pieza, corrección de pose.
 - **Herramientas de soldadura / procesos:** según aplicación y validación de seguridad.
 
 ---
