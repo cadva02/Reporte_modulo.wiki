@@ -17,5 +17,5 @@ Del Diseño de Interfaz se encuentran:
    - [Dibujo de figuras](https://github.com/cadva02/Reporte_modulo/wiki/Tarea-2:-Dibujo-de-figuras)
    - [Subir archivo NGC y dibujar trayectoria](https://github.com/cadva02/Reporte_modulo/wiki/Tarea-3:-Subir-archivo-NGC-y-dibujar-trayectoria)
    - [Reconocimiento de figuras por cámara](https://github.com/cadva02/Reporte_modulo/wiki/Tarea-4:-Reconocimiento-de-figuras-por-c%C3%A1mara)
-- [Video demostrativo](https://github.com/cadva02/Reporte_modulo/wiki/C%C3%B3digo-de-la-interfaz)
+- [Video demostrativo](https://github.com/cadva02/Reporte_modulo/wiki/Video-Demostrativo)
 
