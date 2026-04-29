@@ -1,77 +1,51 @@
 
-### 1. Cómo se implementa
+## 1. Arquitectura de Implementación
+La lógica de dibujo se desacopla de la interfaz de usuario para permitir una mayor escalabilidad y facilitar el mantenimiento de las funciones matemáticas:
 
-Su estructura es la siguiente:
-
-- **`dibujar_figuras.py`**  
-  Contiene las funciones:
-  - `dibujar_cuadrado(controlador, robot_work, lado)`
-  - `dibujar_circulo(controlador, robot_work, diametro)`
-  - `dibujar_triangulo(controlador, robot_work, lado)`
-
-La GUI principal (ventana y control manual) está en:
-
-- **`control_movimientos.py`**  
-  Contiene:
-  - clase `VentanaControl` (interfaz, conexión de botones, conexión al robot)
+* **`dibujar_figuras.py`**: Biblioteca de funciones especializadas que contienen las ecuaciones cinemáticas para generar las trayectorias de cada figura.
+* **`control_movimientos.py`**: Gestiona la interacción del usuario mediante la clase `VentanaControl`, actuando como el disparador de los eventos de dibujo.
 
 ---
 
-### 2. Flujo del sistema (GUI → función → robot)
+## 2. Flujo de Control (GUI → Trayectoria → Hardware)
+El proceso de ejecución sigue una cadena de responsabilidad bien definida para garantizar la seguridad del hardware:
 
-1. El usuario presiona un botón en la GUI:
-   - **Triangulo**
-   - **Cuadrado**
-   - **Circulo**
-
-2. `control_movimientos.py` recibe el evento `.clicked` y llama a la función correspondiente de `dibujar_figuras.py`.
-
-3. `dibujar_figuras.py`:
-   - valida que `controlador.arm` exista (robot conectado)
-   - mueve a la pose base `robot_work`
-   - genera una lista de puntos XY (trayectoria)
-   - recorre la trayectoria enviando `arm.set_position(...)`
+1.  **Activación de Evento:** El usuario selecciona una figura (Triángulo, Cuadrado o Círculo) en la GUI.
+2.  **Validación de Conexión:** El sistema verifica que el objeto `controlador.arm` esté instanciado y comunicado con el robot físico.
+3.  **Establecimiento de Pose Base:** El robot se desplaza a la coordenada de referencia `robot_work` $(x_0, y_0, z_0)$, que define el punto de inicio en el papel.
+4.  **Generación de Puntos:** Se calcula una lista de coordenadas $XY$ basada en la geometría seleccionada.
+5.  **Ejecución Cinemática:** El controlador recorre la lista enviando comandos `set_position(...)` de forma secuencial, manteniendo la altura $z$ constante para asegurar un trazo uniforme.
 
 ---
 
-### 3. Funciones
+## 3. Algoritmos de Trayectoria
 
-> Archivo: `dibujar_figuras.py`
+### A. Geometría Cuadrangular
+La función `dibujar_cuadrado` genera un camino cerrado basado en cuatro vértices principales.
+* **Cálculo:** Dado un punto de origen $(x_0, y_0)$ y un lado $L$, el sistema recorre los puntos $(x_0, y_0) \rightarrow (x_0+L, y_0) \rightarrow (x_0+L, y_0+L) \rightarrow (x_0, y_0+L)$ regresando al origen.
+* **Precisión:** Ideal para calibrar la ortogonalidad de los ejes del robot.
 
-#### A) `dibujar_cuadrado(controlador, robot_work, lado)`
-- **Entrada:**
-  - `controlador`: normalmente una instancia de `VentanaControl`
-  - `robot_work`: tupla `(x0, y0, z0, roll0, pitch0, yaw0)`
-  - `lado`: tamaño del lado en mm (para 5 cm → **50 mm**)
-- **Trayectoria (puntos XY):**
-  1. `(x0, y0)`
-  2. `(x0 + lado, y0)`
-  3. `(x0 + lado, y0 + lado)`
-  4. `(x0, y0 + lado)`
-  5. `(x0, y0)` (cierre)
-- **Salida:** trazo del cuadrado en el papel, manteniendo `z0` constante.
+### B. Geometría Circular (Aproximación por Pasos)
+La función `dibujar_circulo` utiliza funciones trigonométricas para descomponer el movimiento circular en segmentos lineales mínimos.
+* **Algoritmo:** Se dividen los $360^\circ$ en **60 pasos** de discretización.
+* **Ecuación:** Para cada paso $\theta$, se calcula:
+  $$x = x_0 + r \cdot \cos(\theta)$$
+  $$y = y_0 + r \cdot \sin(\theta)$$
+* **Resultado:** Un trazo fluido que emula un arco continuo mediante una alta densidad de puntos.
 
-#### B) `dibujar_circulo(controlador, robot_work, diametro)`
-- **Entrada:**
-  - `diametro`: diámetro en mm (para 5 cm → **50 mm**)
-- **Trayectoria:**
-  - radio = `diametro / 2`
-  - se generan `pasos = 60` puntos alrededor de 360°
-  - para cada punto:
-    - `x = x0 + radio*cos(angulo)`
-    - `y = y0 + radio*sin(angulo)`
-- **Salida:** trazo aproximado del círculo (mientras más pasos, más suave).
+### C. Geometría Triangular (Equilátero)
+La función `dibujar_triangulo` calcula los vértices de un triángulo equilátero centrando la figura respecto al origen.
+* **Cálculo de Altura:** Se utiliza la constante geométrica $h = L \cdot \frac{\sqrt{3}}{2}$.
+* **Trayectoria:** Los puntos se distribuyen simétricamente para mantener el equilibrio visual de la figura respecto al punto de inicio.
 
-#### C) `dibujar_triangulo(controlador, robot_work, lado)`
-- **Entrada:**
-  - `lado`: lado en mm (para 5 cm → **50 mm**)
-- **Cálculo:**
-  - `altura = lado * sqrt(3) / 2`
-- **Trayectoria (puntos XY):**
-  1. `(x0, y0)`
-  2. `(x0 + lado/2, y0 - altura/2)`
-  3. `(x0 - lado/2, y0 - altura/2)`
-  4. `(x0, y0)` (cierre)
-- **Salida:** triángulo equilátero en el papel.
+---
+
+## 4. Resumen de Parámetros Técnicos
+
+| Figura | Parámetro de Entrada | Unidades | Tipo de Trayectoria |
+| :--- | :--- | :--- | :--- |
+| **Cuadrado** | Lado ($L$) | mm | Lineal (4 puntos) |
+| **Círculo** | Diámetro ($D$) | mm | Circular (60 puntos) |
+| **Triángulo** | Lado ($L$) | mm | Lineal (3 puntos) |
 
 ---
