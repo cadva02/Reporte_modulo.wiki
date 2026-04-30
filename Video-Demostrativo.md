@@ -9,6 +9,6 @@ Para validar la correcta integración de todos los módulos descritos en esta do
 
 A continuación, se presenta el enlace al video donde se confirma que todos los puntos y requisitos técnicos han sido satisfactoriamente cumplimentados:
 
-> 🔗 **[Ver Video Demostrativo - Proyecto Lite 6](AQUÍ_VA_TU_ENLACE)**
+> 🔗 **[Ver Video Demostrativo - Proyecto Lite 6](https://youtu.be/5vxfrqSD7IY?si=c1MUTtfVx4vZcG8t)**
 
 ---
